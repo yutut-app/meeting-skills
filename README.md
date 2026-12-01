@@ -23,26 +23,42 @@
 
 ## 使う前に
 
-作業スペースの根を指定する。どちらか一方でよい。
+**出力先のパスは、スキルを使うときに手順1の決めごとの表で指定する。**
+これがパスの唯一の出所で、スキル側には書かない。
+
+### スクリプトは任意
+
+`skills/minutes-craft/scripts/ws-path.sh` は、bash が動く環境でパスを
+組み立てる補助。**必須ではない。** 使う場合だけ、根を指定しておく。
 
 ```bash
 mkdir -p ~/.config/minutes-craft
 echo "<作業スペースの根のパス>" > ~/.config/minutes-craft/ws-root
 ```
 
-```bash
-export MINUTES_WS_ROOT=<作業スペースの根のパス>
-```
-
-**設定ファイルの方が確実。** 環境変数は、対話していないシェルでは
-読まれないことがある。どちらも無ければ `ws-path.sh` は止まり、既定の場所へは落とさない。
+**bash が無い環境（Windows など）では使わない。** 決めごとのパスで進める。
+**Windows での動作は未検証。**
 
 ## スキルの登録
+
+### bash が動く環境
 
 ```bash
 ln -s "$(pwd)/skills/minutes-craft" ~/.claude/skills/minutes-craft
 ```
 
+### Windows
+
+`skills\minutes-craft` を `%USERPROFILE%\.claude\skills\minutes-craft` に
+**コピーする。** シンボリックリンクは使わない。
+
+**取り込み直すときは、コピー先を消してから入れ替える。**
+上書きだけだと、消したファイルが残る。
+
 ## 改訂
 
 `skill-builder` スキルを使う。このフォルダのスキルを直接書き換えない。
+
+**改訂のための記録（`local/`）はこのリポジトリに入っていない。**
+クローンした環境では、スキルの改善プロトコルは何もしない（規定どおり）。
+指摘は、改訂する側に渡す。
